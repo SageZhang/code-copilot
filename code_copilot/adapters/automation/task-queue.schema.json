@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeCopilotAutomationTaskQueue",
+  "type": "object",
+  "required": ["schema_version", "change", "exported_at", "source_file", "tasks"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "change": {
+      "type": "string"
+    },
+    "exported_at": {
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "mode", "status", "risk", "target", "acceptance", "verify_command"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "mode": { "type": "string", "enum": ["manual", "auto"] },
+          "status": { "type": "string", "enum": ["draft", "ready", "in_progress", "blocked", "done", "review_failed"] },
+          "risk": { "type": "string", "enum": ["low", "medium", "high"] },
+          "target": { "type": "string" },
+          "acceptance": { "type": "string" },
+          "verify_command": { "type": "string" }
+        }
+      }
+    }
+  }
+}

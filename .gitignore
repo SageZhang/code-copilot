@@ -1,0 +1,4 @@
+.DS_Store
+**/.DS_Store
+code_copilot/automation-logs/*
+!code_copilot/automation-logs/.gitkeep
